@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- Start Menu -->
+    <div id="startMenu" class="screen">
+        <div class="menu-container">
+            <h1>PONG</h1>
+            
+            <!-- Game Configuration -->
+            <div class="config-section">
+                <h3>Game Configuration</h3>
+                
+                <!-- Speed Selection -->
+                <div class="config-group">
+                    <label class="config-label">Game Speed:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="speed" value="slow" />
+                            <span>Slow</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="speed" value="medium" checked />
+                            <span>Medium</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="speed" value="fast" />
+                            <span>Fast</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- AI Difficulty Selection -->
+                <div class="config-group" id="aiDifficultyGroup">
+                    <label class="config-label">AI Difficulty:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="aiDifficulty" value="easy" />
+                            <span>Easy</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aiDifficulty" value="medium" checked />
+                            <span>Medium</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="aiDifficulty" value="hard" />
+                            <span>Hard</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-buttons">
+                <button id="humanVsHumanBtn" class="menu-btn">Human vs Human</button>
+                <button id="humanVsMachineBtn" class="menu-btn">Human vs Machine</button>
+                <button id="muteBtn" class="menu-btn music-btn">🔊 Music: ON</button>
+            </div>
+            <div class="controls-info">
+                <p>Player 1: ↑↓ Arrow Keys</p>
+                <p>Player 2: T/B Keys</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Overlay -->
+    <div id="gameOverlay" class="screen hidden">
+        <div id="score">
+            <span id="player1Name">Player 1</span>: <span id="player1Score">0</span> - <span id="player2Score">0</span> :<span id="player2Name">Player 2</span>
+        </div>
+        <div id="gameMode"></div>
+        <button id="pauseBtn" class="pause-btn">⏸ Pause</button>
+    </div>
+    
+    <!-- Player Customization Screen -->
+    <div id="playerCustomizationScreen" class="screen hidden">
+        <div class="menu-container">
+            <h2>Player Setup</h2>
+            <div class="player-setup">
+                <div class="player-config">
+                    <h3>Player 1</h3>
+                    <input type="text" id="player1NameInput" placeholder="Enter name" maxlength="15" value="Player 1">
+                    <div class="side-selection">
+                        <label class="radio-option">
+                            <input type="radio" name="player1Side" value="left" checked>
+                            <span>Left Paddle (Blue)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="player1Side" value="right">
+                            <span>Right Paddle (Red)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="player-config">
+                    <h3>Player 2</h3>
+                    <input type="text" id="player2NameInput" placeholder="Enter name" maxlength="15" value="Player 2">
+                    <div class="side-selection">
+                        <label class="radio-option">
+                            <input type="radio" name="player2Side" value="left">
+                            <span>Left Paddle (Blue)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="player2Side" value="right" checked>
+                            <span>Right Paddle (Red)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button id="startCustomGameBtn" class="menu-btn">Start Game</button>
+                <button id="backToMenuBtn" class="menu-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="screen hidden">
+        <div class="pause-container">
+            <h2>Game Paused</h2>
+            <div class="menu-buttons">
+                <button id="continueGameBtn" class="menu-btn">Continue Game</button>
+                <button id="returnToMenuFromPauseBtn" class="menu-btn">Return to Main Menu</button>
+                <button id="startNewGameBtn" class="menu-btn">Start New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="screen hidden">
+        <div class="menu-container">
+            <h1 id="winnerText">Player 1 Wins!</h1>
+            <div class="menu-buttons">
+                <button id="returnToMenuBtn" class="menu-btn">Return to Menu</button>
+                <button id="playAgainBtn" class="menu-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
